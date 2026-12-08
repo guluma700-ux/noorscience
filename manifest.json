@@ -1,0 +1,11 @@
+
+{
+  "name": "Noor Science",
+  "short_name": "Noor Science",
+  "description": "Grade 11 Learning Application",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1565c0",
+  "orientation": "portrait"
+}

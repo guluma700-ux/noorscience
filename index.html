@@ -2,92 +2,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Noor Science</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor Science</title>
+
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#1565c0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 25px 18px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 5px;
+            font-size: 28px;
+        }
+
+        header p {
+            color: #cbdcf5;
+        }
+
+        .welcome {
+            background: white;
+            margin: 18px;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .welcome h2 {
+            color: #164e8a;
+        }
+
+        .container {
+            padding: 0 18px 25px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px 10px;
+            text-align: center;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px #00000012;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card h3 {
+            color: #164e8a;
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        footer {
+            background: #102b50;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+    </style>
 </head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Noor Science</title>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #172554;
-}
-
-header {
-    background: #102b50;
-    color: white;
-    padding: 25px 18px;
-    text-align: center;
-}
-
-header h1 {
-    margin: 5px;
-    font-size: 28px;
-}
-
-header p {
-    color: #cbdcf5;
-}
-
-.welcome {
-    background: white;
-    margin: 18px;
-    padding: 20px;
-    border-radius: 15px;
-}
-
-.welcome h2 {
-    color: #164e8a;
-}
-
-.container {
-    padding: 0 18px 25px;
-}
-
-.menu {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-}
-
-.card {
-    background: white;
-    padding: 22px 10px;
-    text-align: center;
-    border-radius: 14px;
-    box-shadow: 0 3px 10px #00000012;
-}
-
-.card h3 {
-    color: #164e8a;
-    margin-bottom: 5px;
-}
-
-.card p {
-    font-size: 13px;
-    color: #64748b;
-}
-
-footer {
-    background: #102b50;
-    color: white;
-    text-align: center;
-    padding: 18px;
-}
-</style>
-</hea>
 
 <body>
 
@@ -107,12 +105,10 @@ footer {
     <h2>Learning Dashboard</h2>
 
     <div class="menu">
-
-        <div class="card">
-            <h2>📖</h2>
-            <h3>Notes</h3>
-            <p>Read your lessons</p>
-        </div>
+<a href="notes.html" class="card">
+  📖 Notes
+  <p>Read your lessons</p>
+</a>
 
         <div class="card">
             <h2>📝</h2>
@@ -154,15 +150,13 @@ footer {
 
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Noor Science is ready offline"))
-      .catch((error) => console.log("Service Worker error:", error));
-  });
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("Noor Science is ready offline"))
+            .catch(error => console.log("Service Worker error:", error));
+    });
 }
 </script>
 
 </body>
 </html>
-
-HTML

@@ -1,0 +1,54 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1976D2"/>
+      <stop offset="100%" stop-color="#061B58"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE66D"/>
+      <stop offset="100%" stop-color="#E6A800"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="95" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="82"
+        fill="none" stroke="#FFD54F" stroke-width="5"/>
+
+  <!-- Golden circle -->
+  <circle cx="256" cy="205" r="145"
+          fill="none" stroke="url(#gold)" stroke-width="9"/>
+
+  <!-- Green book -->
+  <path d="M115 285 Q185 260 256 290 Q327 260 397 285
+           L397 335 Q327 310 256 342 Q185 310 115 335Z"
+        fill="#20B85A" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- Blue book -->
+  <path d="M125 245 Q190 225 256 253 Q322 225 387 245
+           L387 295 Q322 275 256 305 Q190 275 125 295Z"
+        fill="#2196F3" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- Red book -->
+  <path d="M145 205 Q200 188 256 215 Q312 188 367 205
+           L367 255 Q312 238 256 265 Q200 238 145 255Z"
+        fill="#E53935" stroke="#FFFFFF" stroke-width="5"/>
+
+  <!-- Graduation cap -->
+  <path d="M145 150 L256 108 L367 150 L256 193Z"
+        fill="#111827" stroke="#FFD54F" stroke-width="5"/>
+  <path d="M178 163 L178 190 Q256 230 334 190 L334 163"
+        fill="#172033"/>
+  <path d="M367 150 L367 205"
+        stroke="#FFD54F" stroke-width="7"/>
+  <circle cx="367" cy="210" r="9" fill="#FFD54F"/>
+
+  <!-- Brand name -->
+  <text x="256" y="405" text-anchor="middle"
+        font-family="Arial" font-size="49"
+        font-weight="900" fill="#FFFFFF">NOOR</text>
+
+  <text x="256" y="452" text-anchor="middle"
+        font-family="Arial" font-size="38"
+        font-weight="900" fill="#FFD54F">SCIENCE</text>
+</svg>

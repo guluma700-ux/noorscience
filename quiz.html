@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Science - Quiz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef2f8;color:#17324f}
+header{background:#102b50;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+main{max-width:700px;margin:20px auto;padding:12px}
+.card{background:white;padding:18px;margin-bottom:15px;border-radius:14px;box-shadow:0 3px 12px #00000012}
+h2{margin-top:0}
+button{border:0;border-radius:9px;padding:13px;background:#1769aa;color:white;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5}
+.subjects button{width:100%;margin:6px 0;text-align:left}
+.option{display:block;width:100%;margin:9px 0;background:#edf4fb;color:#17324f;text-align:left;border:1px solid #cbd9e8}
+.option.correct{background:#d9f5df;border-color:#269447}
+.option.wrong{background:#ffe0e0;border-color:#d33}
+#feedback{font-weight:bold;margin:12px 0}
+#progress{color:#557}
+.small{font-size:14px;color:#64748b}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 NOOR SCIENCE</h1>
+<p>Grade 11 • Practice Quiz</p>
+</header>
+
+<main>
+<section class="card" id="home">
+<h2>📝 Choose a Subject</h2>
+<p>Select a subject to begin your quiz.</p>
+<div class="subjects">
+<button onclick="startQuiz('Physics')">⚛️ Physics</button>
+<button onclick="startQuiz('Chemistry')">🧪 Chemistry</button>
+<button onclick="startQuiz('Biology')">🧬 Biology</button>
+<button onclick="startQuiz('Mathematics')">📐 Mathematics</button>
+</div>
+<p class="small">More questions will be added as the subject notes are completed.</p>
+</section>
+
+<section class="card hidden" id="quiz">
+<p id="subjectName"></p>
+<p id="progress"></p>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="next" onclick="nextQuestion()" disabled>Next Question →</button>
+</section>
+
+<section class="card hidden" id="result">
+<h2>🎉 Quiz Completed!</h2>
+<h3 id="score"></h3>
+<p id="message"></p>
+<button onclick="backHome()">Choose Another Subject</button>
+<button onclick="retryQuiz()">Try Again</button>
+</section>
+</main>
+
+<script>
+const quizzes = {
+Physics: [
+{q:"Which subject studies matter, energy and their interactions?",o:["Biology","Physics","History","Geography"],a:1,e:"Physics studies matter, energy, motion and their interactions."},
+{q:"Which instrument is used to produce images of internal body structures using magnetic fields?",o:["MRI scanner","Thermometer","Barometer","Microscope"],a:0,e:"MRI uses strong magnetic fields and radio waves to produce images."},
+{q:"What does EPS stand for?",o:["European Physics School","Ethiopian Physical Society","Energy Production System","Ethiopian Planet Society"],a:1,e:"EPS stands for Ethiopian Physical Society."},
+{q:"Which method begins with observation and testing?",o:["Scientific method","Guessing","Memorization","Drawing"],a:0,e:"The scientific method uses observation, questions, hypotheses and experiments."},
+{q:"What happens to the boiling temperature of water at higher altitude?",o:["It increases","It decreases","It never changes","Water cannot boil"],a:1,e:"Lower atmospheric pressure at higher altitude lowers the boiling temperature."}
+],
+Chemistry: [
+{q:"What is the smallest unit of an element that retains its chemical properties?",o:["Cell","Atom","Tissue","Organ"],a:1,e:"An atom is the smallest unit of an element that retains its chemical properties."},
+{q:"Which particle has a negative electric charge?",o:["Proton","Neutron","Electron","Nucleus"],a:2,e:"Electrons have a negative electric charge."},
+{q:"What type of bond involves sharing electron pairs?",o:["Ionic bond","Covalent bond","Metallic bond","Hydrogen bond"],a:1,e:"A covalent bond forms when atoms share electron pairs."},
+{q:"Which subatomic particle has no electric charge?",o:["Electron","Proton","Neutron","Ion"],a:2,e:"A neutron has no electric charge."},
+{q:"What is the chemical symbol for oxygen?",o:["Ox","O","Og","Om"],a:1,e:"The chemical symbol for oxygen is O."}
+],
+Biology: [
+{q:"What is the basic structural and functional unit of life?",o:["Atom","Cell","Organ","Organism"],a:1,e:"The cell is the basic structural and functional unit of life."},
+{q:"Which biological molecules act as catalysts?",o:["Enzymes","Lipids","Water","Minerals"],a:0,e:"Enzymes are biological catalysts that speed up reactions."},
+{q:"What is biomimicry?",o:["Copying ideas from nature","Destroying habitats","Studying rocks","Measuring temperature"],a:0,e:"Biomimicry means learning from nature to solve human problems."},
+{q:"Which organisms make their own food by photosynthesis?",o:["Most green plants","All animals","Fungi","Most mammals"],a:0,e:"Green plants make food through photosynthesis."},
+{q:"What is the main function of an enzyme?",o:["Slow all reactions","Speed up chemical reactions","Store bones","Produce sunlight"],a:1,e:"Enzymes speed up specific chemical reactions."}
+],
+Mathematics: [
+{q:"What is the value of 5 + 7?",o:["10","11","12","13"],a:2,e:"5 + 7 = 12."},
+{q:"If f(x) = 2x, what is f(3)?",o:["5","6","8","9"],a:1,e:"Substitute x = 3: f(3) = 2 × 3 = 6."},
+{q:"Which of these is a function?",o:["One input has two different outputs","Each input has exactly one output","No input has an output","Every output has two inputs"],a:1,e:"A function assigns exactly one output to each input."},
+{q:"What is 3²?",o:["6","9","12","18"],a:1,e:"3² = 3 × 3 = 9."},
+{q:"What is the denominator of the expression 2/x?",o:["2","x","2x","None"],a:1,e:"The denominator is x. It cannot be zero."}
+]
+};
+
+let currentSubject="";
+let current=0;
+let score=0;
+let answered=false;
+
+function startQuiz(subject){
+ currentSubject=subject;
+ current=0;
+ score=0;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const item=quizzes[currentSubject][current];
+ document.getElementById("subjectName").textContent="📘 "+currentSubject;
+ document.getElementById("progress").textContent="Question "+(current+1)+" of "+quizzes[currentSubject].length;
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").disabled=true;
+ document.getElementById("next").textContent=current===quizzes[currentSubject].length-1?"See Result":"Next Question →";
+ const area=document.getElementById("options");
+ area.innerHTML="";
+ item.o.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.onclick=()=>checkAnswer(index,btn);
+  area.appendChild(btn);
+ });
+}
+
+function checkAnswer(index,button){
+ if(answered)return;
+ answered=true;
+ const item=quizzes[currentSubject][current];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===item.a)b.classList.add("correct");
+ });
+ if(index===item.a){
+  score++;
+  document.getElementById("feedback").textContent="✅ Correct! "+item.e;
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("feedback").textContent="❌ Not correct. "+item.e;
+ }
+ document.getElementById("next").disabled=false;
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ current++;
+ if(current<quizzes[currentSubject].length){
+  showQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("score").textContent="Your score: "+score+" / "+quizzes[currentSubject].length;
+ document.getElementById("message").textContent=
+ score===5?"Excellent work! ⭐":
+ score>=3?"Good effort! Keep studying.":"Keep practising. Review your notes and try again.";
+}
+
+function backHome(){
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+}
+
+function retryQuiz(){
+ startQuiz(currentSubject);
+}
+</script>
+</body>
+</html>
